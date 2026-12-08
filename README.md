@@ -1,8 +1,8 @@
-# Surgical treatment of pyogenic spondylodiscitis in Germany
+# Patient selection and in-hospital mortality comparisons in pyogenic spondylodiscitis
 
-Query protocol, analysis code and derived results for the article *Surgical Treatment of
-Pyogenic Spondylodiscitis in Germany: A Nationwide Analysis of Patient Selection, Hospital
-Size, and In-Hospital Mortality*, a national analysis of 61,134 German discharge episodes
+Query protocol, analysis code and derived results for the article *Patient Selection and the
+Interpretability of In-Hospital Mortality Comparisons in Pyogenic Spondylodiscitis: A
+Nationwide German Study*, a national analysis of 61,134 German discharge episodes
 with a principal diagnosis of pyogenic spondylodiscitis (ICD-10-GM M46.2–M46.5), data years
 2019 to 2024.
 
@@ -64,6 +64,11 @@ episode": it carries no treatment intention and no procedure timing.
 | Union of both cohorts (100,373 episodes) | 0.93 (0.89–0.96) |
 | Cohort carrying the specific codes M46.2/M46.3 | 4524 (7.4%), mortality 6.87% vs 6.60% |
 | E-value for the age-adjusted estimate | 1.95 |
+| Crude risk difference: age-composition and age-specific-mortality components | 0.74 = −1.07 + 1.81 percentage points |
+| Procedure codes of Ardelt et al.: operative share; crude and age-adjusted risk ratio | 36.6%; 1.07 (1.01–1.14) and 1.22 (1.15–1.30) |
+| Procedure codes of Ardelt et al.: risk ratio stratified by year and sepsis | 0.91 (0.86–0.97) |
+| Specific codes M46.2/M46.3, operative vs non-operative: crude and age-adjusted risk ratio | 1.52 (1.21–1.91) and 1.58 (1.26–1.98) |
+| Equal post-transfer mortality at which the year-stratified and age-adjusted risk ratios reach 1 | 11.2% and 27.6% |
 
 **Interpretation.** Treatment allocation is structured along several axes at once, and they
 do not point the same way.
@@ -108,6 +113,9 @@ analysis/
   06_reported_quantities.py hospital-stratified risk ratios, article tables, figure data
                             and the numbers quoted in the article text
   07_article_figures.py     article figures 1-2 and eFigure 1
+  08_revision_analyses.py   version 1.2.0: age decomposition of the crude difference, risk
+                            differences for every stratification, alternative definitions,
+                            mortality after transfer, components of the hospital uncertainty
   schema/input_schema.md    column specification of the input files
 results/                    derived summary results and tables, including per-OPS-family
                             counts and the cohort-definition sensitivity
@@ -130,10 +138,11 @@ in `results/` are the quantities reported in the paper and are provided in full.
 python3 analysis/01_analysis.py    # writes results/
 python3 analysis/02_figures.py     # writes figures/
 python3 analysis/03_tables.py      # writes the tables
-python3 analysis/04_verify.py      # 175 consistency checks; non-zero exit on failure
+python3 analysis/04_verify.py      # consistency checks; non-zero exit on failure
 python3 analysis/05b_hospital_reconstruction.py   # hidden hospital cells (fixed seed)
 python3 analysis/06_reported_quantities.py        # article tables and key numbers
 python3 analysis/07_article_figures.py            # article figures
+python3 analysis/08_revision_analyses.py          # analyses added in version 1.2.0
 ```
 
 Python 3.10 or later. The analysis scripts use the standard library only; `02_figures.py`
@@ -183,6 +192,18 @@ and `07_article_figures.py` require matplotlib (see `requirements.txt`).
 
 ## Version history
 
+- **1.2.0.** Analyses for the revised article. A second extraction (December 2026) repeats the
+  primary four-query series and adds: the procedure codes of Ardelt et al. (Global Spine J
+  2026), the cohort restricted to the specific codes M46.2 and M46.3, the primary series within
+  admissions with sepsis (A41) and with intraspinal empyema (G06.1), the series of Ardelt et al.
+  within sepsis, and transfers to another hospital (`protocol/extraction_protocol.md`, section
+  "Revision series"; 156 further rows in `protocol/query_grid.csv`). `08_revision_analyses.py`
+  adds the decomposition of the crude risk difference by age, Mantel-Haenszel risk differences
+  for every stratification, the alternative definitions, a grid of assumed mortality after
+  transfer, and the separate components of uncertainty for the hidden hospital cells (new
+  outputs of `05b_hospital_reconstruction.py`: per-draw intervals and risk differences, and a
+  file of the extreme reconstructions). `04_verify.py` checks the new inputs and outputs. No
+  published estimate of version 1.1 changed.
 - **1.1.1.** Title of the accompanying article updated. Code and results are identical to 1.1.0.
 - **1.1.0.** Adds the cell-level reconstruction of the hidden hospital cells
   (`05b_hospital_reconstruction.py`), the hospital-stratified risk ratios, article tables, figure

@@ -1,0 +1,15 @@
+definition,stratification,rr,rr_lo,rr_hi,rd_pp,rd_lo,rd_hi,note
+"Core operative codes, M46.2-M46.5",None (crude),1.1175,1.0526,1.1863,0.741,0.339,1.142,Katz interval
+"Core operative codes, M46.2-M46.5",Data year,1.1154,1.0507,1.1841,0.729,0.327,1.13,
+"Core operative codes, M46.2-M46.5",Data year and age group,1.3131,1.2369,1.3939,1.798,1.395,2.2,54 strata
+"Core operative codes, M46.2-M46.5",Data year and intraspinal empyema,1.053,0.9896,1.1205,0.341,-0.07,0.751,12 strata
+"Core operative codes, M46.2-M46.5",Data year and sepsis,0.9287,0.8762,0.9844,-0.487,-0.869,-0.106,12 strata
+"Core operative codes, M46.2-M46.5",Data year and hospital bed-size category,1.0174,0.957,1.0816,0.116,-0.299,0.532,median reconstruction of the hidden cells
+"Core operative codes, M46.2-M46.5",Data year and hospital ownership,1.0771,1.0143,1.1438,0.497,0.092,0.902,median reconstruction of the hidden cells
+"Procedure codes of Ardelt et al., M46.2-M46.5",None (crude),1.0697,1.0062,1.1372,0.45,0.037,0.863,Katz interval
+"Procedure codes of Ardelt et al., M46.2-M46.5",Data year,1.0676,1.0042,1.135,0.437,0.024,0.85,
+"Procedure codes of Ardelt et al., M46.2-M46.5",Data year and age group,1.2246,1.1522,1.3015,1.332,0.919,1.744,54 strata
+"Procedure codes of Ardelt et al., M46.2-M46.5",Data year and sepsis,0.9137,0.8612,0.9693,-0.607,-1.0,-0.214,12 strata
+"Core operative codes, M46.2-M46.3 only",None (crude),1.5201,1.2101,1.9096,2.761,1.313,4.209,Katz interval
+"Core operative codes, M46.2-M46.3 only",Data year,1.5121,1.2029,1.9008,2.722,1.276,4.168,
+"Core operative codes, M46.2-M46.3 only",Data year and age group,1.5771,1.2562,1.9799,3.042,1.599,4.485,54 strata

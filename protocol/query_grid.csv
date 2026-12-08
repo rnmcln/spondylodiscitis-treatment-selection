@@ -239,3 +239,159 @@ B1,2023,M46.20-M46.59,debridement-directed 90 codes,(none),(none),Info
 B2,2023,M46.20-M46.59,debridement-directed 90 codes,07 Tod,(none),Info
 B1,2024,M46.20-M46.59,debridement-directed 90 codes,(none),(none),Info
 B2,2024,M46.20-M46.59,debridement-directed 90 codes,07 Tod,(none),Info
+R1-core-Q1,2019,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2019,M46.20-M46.59,core 174 codes,(none),(none),Info
+R1-core-Q3,2019,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2019,M46.20-M46.59,core 174 codes,07 Tod,(none),Info
+R1-core-Q1,2020,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2020,M46.20-M46.59,core 180 codes,(none),(none),Info
+R1-core-Q3,2020,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2020,M46.20-M46.59,core 180 codes,07 Tod,(none),Info
+R1-core-Q1,2021,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2021,M46.20-M46.59,core 218 codes,(none),(none),Info
+R1-core-Q3,2021,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2021,M46.20-M46.59,core 218 codes,07 Tod,(none),Info
+R1-core-Q1,2022,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2022,M46.20-M46.59,core 218 codes,(none),(none),Info
+R1-core-Q3,2022,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2022,M46.20-M46.59,core 218 codes,07 Tod,(none),Info
+R1-core-Q1,2023,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2023,M46.20-M46.59,core 212 codes,(none),(none),Info
+R1-core-Q3,2023,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2023,M46.20-M46.59,core 212 codes,07 Tod,(none),Info
+R1-core-Q1,2024,M46.20-M46.59,(none),(none),(none),Info
+R1-core-Q2,2024,M46.20-M46.59,core 214 codes,(none),(none),Info
+R1-core-Q3,2024,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-core-Q4,2024,M46.20-M46.59,core 214 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2019,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2019,M46.20-M46.59,Ardelt 44 codes,(none),(none),Info
+R1-ardelt-Q3,2019,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2019,M46.20-M46.59,Ardelt 44 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2020,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2020,M46.20-M46.59,Ardelt 44 codes,(none),(none),Info
+R1-ardelt-Q3,2020,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2020,M46.20-M46.59,Ardelt 44 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2021,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2021,M46.20-M46.59,Ardelt 79 codes,(none),(none),Info
+R1-ardelt-Q3,2021,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2021,M46.20-M46.59,Ardelt 79 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2022,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2022,M46.20-M46.59,Ardelt 82 codes,(none),(none),Info
+R1-ardelt-Q3,2022,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2022,M46.20-M46.59,Ardelt 82 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2023,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2023,M46.20-M46.59,Ardelt 78 codes,(none),(none),Info
+R1-ardelt-Q3,2023,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2023,M46.20-M46.59,Ardelt 78 codes,07 Tod,(none),Info
+R1-ardelt-Q1,2024,M46.20-M46.59,(none),(none),(none),Info
+R1-ardelt-Q2,2024,M46.20-M46.59,Ardelt 80 codes,(none),(none),Info
+R1-ardelt-Q3,2024,M46.20-M46.59,(none),07 Tod,(none),Info
+R1-ardelt-Q4,2024,M46.20-M46.59,Ardelt 80 codes,07 Tod,(none),Info
+R1-specific-Q1,2019,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2019,M46.20-M46.39,core 174 codes,(none),(none),Info
+R1-specific-Q3,2019,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2019,M46.20-M46.39,core 174 codes,07 Tod,(none),Info
+R1-specific-Q1,2020,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2020,M46.20-M46.39,core 180 codes,(none),(none),Info
+R1-specific-Q3,2020,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2020,M46.20-M46.39,core 180 codes,07 Tod,(none),Info
+R1-specific-Q1,2021,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2021,M46.20-M46.39,core 218 codes,(none),(none),Info
+R1-specific-Q3,2021,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2021,M46.20-M46.39,core 218 codes,07 Tod,(none),Info
+R1-specific-Q1,2022,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2022,M46.20-M46.39,core 218 codes,(none),(none),Info
+R1-specific-Q3,2022,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2022,M46.20-M46.39,core 218 codes,07 Tod,(none),Info
+R1-specific-Q1,2023,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2023,M46.20-M46.39,core 212 codes,(none),(none),Info
+R1-specific-Q3,2023,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2023,M46.20-M46.39,core 212 codes,07 Tod,(none),Info
+R1-specific-Q1,2024,M46.20-M46.39,(none),(none),(none),Info
+R1-specific-Q2,2024,M46.20-M46.39,core 214 codes,(none),(none),Info
+R1-specific-Q3,2024,M46.20-M46.39,(none),07 Tod,(none),Info
+R1-specific-Q4,2024,M46.20-M46.39,core 214 codes,07 Tod,(none),Info
+R1-sepsis-Q1,2019,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2019,M46.20-M46.59,core 174 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2019,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2019,M46.20-M46.59,core 174 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q1,2020,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2020,M46.20-M46.59,core 180 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2020,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2020,M46.20-M46.59,core 180 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q1,2021,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2021,M46.20-M46.59,core 218 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2021,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2021,M46.20-M46.59,core 218 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q1,2022,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2022,M46.20-M46.59,core 218 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2022,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2022,M46.20-M46.59,core 218 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q1,2023,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2023,M46.20-M46.59,core 212 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2023,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2023,M46.20-M46.59,core 212 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q1,2024,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q2,2024,M46.20-M46.59,core 214 codes,(none),Nebendiagnose A41.-,Info
+R1-sepsis-Q3,2024,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-sepsis-Q4,2024,M46.20-M46.59,core 214 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-empyema-Q1,2019,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2019,M46.20-M46.59,core 174 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2019,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2019,M46.20-M46.59,core 174 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q1,2020,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2020,M46.20-M46.59,core 180 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2020,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2020,M46.20-M46.59,core 180 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q1,2021,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2021,M46.20-M46.59,core 218 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2021,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2021,M46.20-M46.59,core 218 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q1,2022,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2022,M46.20-M46.59,core 218 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2022,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2022,M46.20-M46.59,core 218 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q1,2023,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2023,M46.20-M46.59,core 212 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2023,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2023,M46.20-M46.59,core 212 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q1,2024,M46.20-M46.59,(none),(none),Nebendiagnose G06.1,Info
+R1-empyema-Q2,2024,M46.20-M46.59,core 214 codes,(none),Nebendiagnose G06.1,Info
+R1-empyema-Q3,2024,M46.20-M46.59,(none),07 Tod,Nebendiagnose G06.1,Info
+R1-empyema-Q4,2024,M46.20-M46.59,core 214 codes,07 Tod,Nebendiagnose G06.1,Info
+R1-ardeltsepsis-Q1,2019,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2019,M46.20-M46.59,Ardelt 44 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2019,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2019,M46.20-M46.59,Ardelt 44 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q1,2020,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2020,M46.20-M46.59,Ardelt 44 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2020,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2020,M46.20-M46.59,Ardelt 44 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q1,2021,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2021,M46.20-M46.59,Ardelt 79 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2021,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2021,M46.20-M46.59,Ardelt 79 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q1,2022,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2022,M46.20-M46.59,Ardelt 82 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2022,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2022,M46.20-M46.59,Ardelt 82 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q1,2023,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2023,M46.20-M46.59,Ardelt 78 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2023,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2023,M46.20-M46.59,Ardelt 78 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q1,2024,M46.20-M46.59,(none),(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q2,2024,M46.20-M46.59,Ardelt 80 codes,(none),Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q3,2024,M46.20-M46.59,(none),07 Tod,Nebendiagnose A41.-,Info
+R1-ardeltsepsis-Q4,2024,M46.20-M46.59,Ardelt 80 codes,07 Tod,Nebendiagnose A41.-,Info
+R1-transfer-T1,2019,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2019,M46.20-M46.59,core 174 codes,06; 08,(none),Info
+R1-transfer-T1,2020,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2020,M46.20-M46.59,core 180 codes,06; 08,(none),Info
+R1-transfer-T1,2021,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2021,M46.20-M46.59,core 218 codes,06; 08,(none),Info
+R1-transfer-T1,2022,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2022,M46.20-M46.59,core 218 codes,06; 08,(none),Info
+R1-transfer-T1,2023,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2023,M46.20-M46.59,core 212 codes,06; 08,(none),Info
+R1-transfer-T1,2024,M46.20-M46.59,(none),06; 08,(none),Info
+R1-transfer-T2,2024,M46.20-M46.59,core 214 codes,06; 08,(none),Info

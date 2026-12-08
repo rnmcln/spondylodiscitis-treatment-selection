@@ -283,6 +283,72 @@ if os.path.exists(dd_path):
               + int(totals[y]['deaths_total']) <= int(totals[y]['N_total'])
               for y in years))
 
+rs_path = os.path.join(DATA, 'revision_series.csv')
+if os.path.exists(rs_path):
+    print('--- revision series (version 1.2.0) ---')
+    ser = {}
+    for r in rdd('revision_series.csv'):
+        ser.setdefault(r['series'], {})[(int(r['year']), r['state'])] = r
+    g = lambda s_, y, st: int(float(ser[s_][(y, st)]['fallzahl']))
+    STATES4 = ('cohort', 'operative', 'deaths_total', 'deaths_operative')
+    KEYS4 = ('N_total', 'N_operative', 'deaths_total', 'deaths_operative')
+    check('every revision series covers all four query states in every data year',
+          all((y, st) in ser[s_] for s_ in ser for y in years for st in STATES4))
+    check('every revision age distribution sums to 100 within rounding',
+          all(abs(sum(float(r[k]) for k in AGE) - 100) < 0.09 for s_ in ser for r in ser[s_].values()))
+    check('every revision series is internally contained (operative <= cohort, deaths <= episodes)',
+          all(g(s_, y, 'operative') <= g(s_, y, 'cohort') and g(s_, y, 'deaths_operative') <= g(s_, y, 'deaths_total')
+              and g(s_, y, 'deaths_operative') <= g(s_, y, 'operative')
+              and g(s_, y, 'deaths_total') - g(s_, y, 'deaths_operative') <= g(s_, y, 'cohort') - g(s_, y, 'operative')
+              for s_ in ser for y in years))
+    if 'core' in ser:
+        check('the repeated primary series reproduces every total of the original extraction',
+              all(g('core', y, st) == int(totals[y][k]) for y in years for st, k in zip(STATES4, KEYS4)))
+        check('the repeated primary series reproduces every original distribution within rounding',
+              all(abs(float(ser['core'][(y, st)][c]) - float(dist[(y, st)][c])) < 0.015
+                  for y in years for st in STATES4 for c in AGE + PCCL + ['male_pct']))
+    if 'ardelt' in ser:
+        check('the series of Ardelt et al. shares the cohort and death totals of the primary series',
+              all(g('ardelt', y, 'cohort') == int(totals[y]['N_total'])
+                  and g('ardelt', y, 'deaths_total') == int(totals[y]['deaths_total']) for y in years))
+    if 'specific' in ser:
+        check('the specific-code series sums to 4524 admissions and 311 deaths',
+              sum(g('specific', y, 'cohort') for y in years) == 4524
+              and sum(g('specific', y, 'deaths_total') for y in years) == 311)
+    for cond, base in (('sepsis', 'core'), ('empyema', 'core'), ('ardeltsepsis', 'ardelt')):
+        if cond in ser and base in ser:
+            check(f'every {cond} count is at most the corresponding {base} count',
+                  all(g(cond, y, st) <= g(base, y, st) for y in years for st in STATES4))
+tr_path = os.path.join(DATA, 'revision_transfers.csv')
+if os.path.exists(tr_path):
+    trr = {(int(r['year']), r['arm']): int(r['n']) for r in rdd('revision_transfers.csv')}
+    check('transfers with surgery are fewer than all transfers in every year',
+          all(0 < trr[(y, 'operative')] < trr[(y, 'cohort')] for y in years))
+    check('transfers do not exceed the surviving admissions of either arm',
+          all(trr[(y, 'operative')] <= int(totals[y]['N_operative']) - int(totals[y]['deaths_operative'])
+              and trr[(y, 'cohort')] - trr[(y, 'operative')] <=
+              int(totals[y]['N_nonoperative']) - int(totals[y]['deaths_nonoperative']) for y in years))
+dec_path = os.path.join(RES, 'age_decomposition.csv')
+if os.path.exists(dec_path):
+    dc = {r['component']: float(r['percentage_points']) for r in rdr('age_decomposition.csv')}
+    check('composition and rate components add up to the crude difference',
+          abs(dc['age composition'] + dc['age-specific mortality'] - dc['crude difference']) < 0.002)
+    check('the crude difference equals the difference of the crude mortalities',
+          abs(dc['crude difference'] - (100*DO/O - 100*(D-DO)/(N-O))) < 0.002)
+ss_path = os.path.join(RES, 'stratification_summary.csv')
+if os.path.exists(ss_path):
+    ss = rdr('stratification_summary.csv')
+    check('every stratified estimate lies inside its confidence interval',
+          all(float(r['rr_lo']) <= float(r['rr']) <= float(r['rr_hi'])
+              and float(r['rd_lo']) <= float(r['rd_pp']) <= float(r['rd_hi']) for r in ss))
+    check('risk ratio and risk difference agree in direction for every row',
+          all((float(r['rr']) - 1) * float(r['rd_pp']) >= 0 or abs(float(r['rd_pp'])) < 0.05 for r in ss))
+    prim = {r['stratification']: r for r in ss if r['definition'] == 'Core operative codes, M46.2-M46.5'}
+    check('the age-stratified risk ratio of version 1.2.0 equals the published 1.31 (1.24-1.39)',
+          r2(prim['Data year and age group']['rr']) == '1.31' and
+          r2(prim['Data year and age group']['rr_lo']) == '1.24' and
+          r2(prim['Data year and age group']['rr_hi']) == '1.39')
+
 print(f'\n{n} checks, {len(fails)} failures')
 if fails:
     print('FAILED:', fails)

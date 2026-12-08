@@ -7,6 +7,10 @@ rr_year_owner,1.0771,1.0707,1.0835,1.0622,1.0893
 rr_year_owner_ci_at_median_draw,1.0771,1.0143,1.1438,,
 rr_owner,1.078,1.0716,1.0845,1.0633,1.0902
 rr_owner_ci_at_median_draw,1.078,1.0151,1.1448,,
+rd_year_beds,0.1163,0.0733,0.1572,-0.0017,0.204
+rd_year_beds_ci_at_median_draw,0.1163,-0.2993,0.532,,
+rd_year_owner,0.497,0.4565,0.5366,0.4039,0.5723
+rd_year_owner_ci_at_median_draw,0.497,0.0924,0.9016,,
 rr_crude_grid,1.1051,1.0986,1.1117,1.0932,1.1161
 beds|<300|admissions,15881.0,15877.0,15885.0,15877,15886
 beds|<300|operative,4476.0,4455.0,4500.0,4439,4507

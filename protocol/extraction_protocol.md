@@ -124,6 +124,42 @@ check on the first attempt and were rebuilt.
 6. Every code selection was verified by prefix membership rather than by count: each code held
    in the field had to carry the intended prefix before the query was run.
 
+## Revision series (version 1.2.0)
+
+A second extraction was run in December 2026 on the same data years, with the four-query
+structure (Q1 cohort, Q2 with procedure codes, Q3 with discharge reason 07 Tod, Q4 both) and
+the Info register:
+
+| Series | Principal diagnosis | Secondary diagnosis | Procedure codes |
+|---|---|---|---|
+| `core` | M46.20–M46.59 | none | core definition (174–218 codes) |
+| `ardelt` | M46.20–M46.59 | none | 5-838.g, 5-838.x, 5-838.y, 5-83b (44–82 codes) |
+| `specific` | M46.20–M46.39 | none | core definition |
+| `sepsis` | M46.20–M46.59 | A41.- (10 codes) | core definition |
+| `empyema` | M46.20–M46.59 | G06.1 | core definition |
+| `ardeltsepsis` | M46.20–M46.59 | A41.- | 5-838.g, 5-838.x, 5-838.y, 5-83b |
+
+`core` repeats the primary series. `ardelt` uses the procedure codes of Ardelt et al.
+(Global Spine J 2026), expanded to the terminal codes valid in each catalogue year. A transfer
+series counts admissions discharged with reason 06 or 08 (transfer to another hospital), for
+the cohort and for admissions with a core operative code.
+
+Acceptance tests, applied to every query before it entered the input files: the number of
+codes held in each field equals the number of terminal codes valid for that year (diagnosis
+field 39 or 40 codes, 19 or 20 for the specific codes; procedure field as in `query_grid.csv`),
+and a selection is repeated until every code returned by the search is held; every age
+distribution sums to 100 within rounding; each query is contained in the queries that must
+contain it; the repeated primary series reproduces the original totals and distributions;
+the cohort and death totals of `ardelt` equal those of the primary series; the `specific`
+series sums to the specificity split of version 1.1 (4524 admissions, 311 deaths).
+
+After a change of data year the interface can answer queries from the previously selected year
+until the new year has finished loading. Every result of the revision series was therefore read
+from the server response and accepted only if that response referred to the selected data
+year. Pooled over the six years, the `sepsis` and `empyema` series and the transfer series
+reproduce the counts of version 1.1 exactly (sepsis 4502 admissions, 2585 operative;
+intraspinal empyema 7940 and 5906; transfers 13,614 and 4841).
+
 ## Suppression
 
 The hospital distribution combines some cells into a residual ("Rest") row and reports the

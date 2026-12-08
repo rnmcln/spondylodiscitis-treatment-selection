@@ -1,0 +1,4 @@
+definition,admissions,operative,operative_pct,deaths_operative,mort_operative_pct,nonoperative,deaths_nonoperative,mort_nonoperative_pct,crude_rr,crude_lo,crude_hi,age_rr,age_lo,age_hi,crude_rd_pp,composition_pp,rate_pp
+"Core operative codes, M46.2-M46.5",61134,26130,42.7,1841,7.05,35004,2207,6.3,1.1175,1.0526,1.1863,1.3131,1.2369,1.3939,0.74,-1.073,1.813
+"Procedure codes of Ardelt et al., M46.2-M46.5",61134,22384,36.6,1546,6.91,38750,2502,6.46,1.0697,1.0062,1.1372,1.2246,1.1522,1.3015,0.45,-0.912,1.361
+"Core operative codes, M46.2-M46.3 only",4524,2565,56.7,207,8.07,1959,104,5.31,1.5201,1.2101,1.9096,1.5771,1.2562,1.9799,2.761,-0.225,2.987

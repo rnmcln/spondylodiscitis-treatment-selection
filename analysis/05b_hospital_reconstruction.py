@@ -72,6 +72,23 @@ def mh_rr(cells):
     return rr, rr * math.exp(-Z * se), rr * math.exp(Z * se)
 
 
+def mh_rd(cells):
+    """Mantel-Haenszel risk difference in percentage points (weights N1*N0/T)."""
+    num = W = V = 0.0
+    for Ns, Ds, Nc, Dc in cells:
+        T = Ns + Nc
+        if T <= 0 or Ns <= 0 or Nc <= 0:
+            continue
+        w = Ns * Nc / T
+        p1, p0 = Ds / Ns, Dc / Nc
+        num += w * (p1 - p0)
+        W += w
+        V += w * w * (p1 * (1 - p1) / Ns + p0 * (1 - p0) / Nc)
+    rd = num / W
+    se = math.sqrt(V) / W
+    return 100 * rd, 100 * (rd - Z * se), 100 * (rd + Z * se)
+
+
 # ------------------------------------------------------------- inputs
 kv = list(csv.DictReader(open(os.path.join(DATA, 'hospital_tables.csv'), encoding='utf-8')))
 GRID = sorted({(r['bettengroessenklasse'], r['traegerschaft']) for r in kv if r['suppressed_rest'] == 'False'})
@@ -244,6 +261,8 @@ def summarise(d):
     out['rr_beds'] = mh_rr(cells(tot, [('beds', b) for b in BEDS]))
     out['rr_year_owner'] = mh_rr(cells(by_yo, [(y, o) for y in YEARS for o in OWN]))
     out['rr_owner'] = mh_rr(cells(tot, [('owner', o) for o in OWN]))
+    out['rd_year_beds'] = mh_rd(cells(by_yb, [(y, b) for y in YEARS for b in BEDS]))
+    out['rd_year_owner'] = mh_rd(cells(by_yo, [(y, o) for y in YEARS for o in OWN]))
     a = sum(tot[('beds', b)][3] for b in BEDS); n1 = sum(tot[('beds', b)][1] for b in BEDS)
     b_ = sum(tot[('beds', b)][2] - tot[('beds', b)][3] for b in BEDS)
     n0 = sum(tot[('beds', b)][0] - tot[('beds', b)][1] for b in BEDS)
@@ -270,7 +289,7 @@ def add(name, vals, vvals=None):
     rows.append({'quantity': name, 'median': round(pct(vals, .5), 4), 'p2_5': round(pct(vals, .025), 4),
                  'p97_5': round(pct(vals, .975), 4), 'min': round(min(allv), 4), 'max': round(max(allv), 4)})
 
-for key in ('rr_year_beds', 'rr_beds', 'rr_year_owner', 'rr_owner'):
+for key in ('rr_year_beds', 'rr_beds', 'rr_year_owner', 'rr_owner', 'rd_year_beds', 'rd_year_owner'):
     add(key, [s[key][0] for s in S], [s[key][0] for s in SV])
     # 95% CI of the draw whose estimate is the median
     med = pct([s[key][0] for s in S], .5)
@@ -310,9 +329,17 @@ def write(name, rr):
 
 write('hospital_reconstruction_summary.csv', rows)
 write('hospital_reconstruction_cells.csv', ident)
-write('hospital_reconstruction_draws.csv',
-      [{'draw': i, 'rr_year_beds': round(s['rr_year_beds'][0], 6), 'rr_beds': round(s['rr_beds'][0], 6),
-        'rr_year_owner': round(s['rr_year_owner'][0], 6), 'rr_owner': round(s['rr_owner'][0], 6)}
-       for i, s in enumerate(S)])
+def draw_rows(src):
+    return [{'draw': i, 'rr_year_beds': round(s['rr_year_beds'][0], 6), 'rr_beds': round(s['rr_beds'][0], 6),
+             'rr_year_owner': round(s['rr_year_owner'][0], 6), 'rr_owner': round(s['rr_owner'][0], 6),
+             'rr_year_beds_lo': round(s['rr_year_beds'][1], 6), 'rr_year_beds_hi': round(s['rr_year_beds'][2], 6),
+             'rr_year_owner_lo': round(s['rr_year_owner'][1], 6),
+             'rr_year_owner_hi': round(s['rr_year_owner'][2], 6),
+             'rd_year_beds': round(s['rd_year_beds'][0], 6), 'rd_year_owner': round(s['rd_year_owner'][0], 6)}
+            for i, s in enumerate(src)]
+
+
+write('hospital_reconstruction_draws.csv', draw_rows(S))
+write('hospital_reconstruction_vertex_draws.csv', draw_rows(SV))
 for r in rows:
     print(r)

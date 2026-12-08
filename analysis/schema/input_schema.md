@@ -195,3 +195,23 @@ One row per data year, for the debridement-directed exposure sensitivity.
 The definition excludes the generic family 5-839 and the dominant 5-83b. Its comparator is the
 non-operative arm as defined by the core exposure, so episodes carrying only an excluded
 operative code fall outside both arms of that comparison.
+
+## `data/revision_series.csv`
+
+Read by `08_revision_analyses.py` (version 1.2.0). The four-query structure (Q1 to Q4) run for
+further definitions, one row per series, data year and state.
+
+| Column | Content |
+|---|---|
+| `series` | `core` (independent re-extraction of the primary series), `ardelt` (procedure codes of Ardelt et al.: OPS 5-838.g, 5-838.x, 5-838.y and all 5-83b codes), `specific` (principal diagnosis M46.2 or M46.3 only, core codes), `sepsis` and `empyema` (primary cohort and core codes with A41 or G06.1 entered as secondary diagnosis), `ardeltsepsis` (Ardelt codes with A41 as secondary diagnosis) |
+| `year`, `state` | data year; `cohort`, `operative`, `deaths_total`, `deaths_operative` |
+| `fallzahl` and the remaining columns | as in `arm_distributions.csv` |
+| `codes_pdx`, `codes_sdx`, `codes_proc` | number of terminal codes selected in each field |
+
+For the condition series, `cohort` and `deaths_total` are admissions with the condition; the
+stratum without the condition follows by subtraction from the corresponding base series.
+
+## `data/revision_transfers.csv`
+
+One row per data year and arm: admissions ending with discharge reason 06 or 08 (transfer to
+another hospital). `arm` is `cohort` or `operative`; nonoperative counts follow by subtraction.
